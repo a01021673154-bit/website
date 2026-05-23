@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>글 수정</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">Edit Post</h1>
+
+    <form method="post">
+
+        <input
+            type="text"
+            name="title"
+            class="input"
+            value="{{ post.title }}"
+        >
+
+        <input
+            type="text"
+            name="writer"
+            class="input"
+            value="{{ post.writer }}"
+        >
+
+        <textarea
+            name="content"
+            class="textarea"
+        >{{ post.content }}</textarea>
+
+        <button type="submit" class="btn">
+            수정 완료
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

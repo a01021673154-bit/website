@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>게시판</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">Community Board</h1>
+
+    <form method="get" action="/" class="search-box">
+        <input
+            type="text"
+            name="keyword"
+            class="input"
+            placeholder="검색어 입력..."
+            value="{{ keyword }}"
+        >
+
+        <button type="submit" class="btn">검색</button>
+    </form>
+
+    <a href="/write" class="btn">글쓰기</a>
+
+    <br><br>
+
+    {% for post in posts %}
+        <a href="/post/{{ post.id }}">
+            <div class="card">
+                <div class="post-title">
+                    {{ post.title }}
+                </div>
+
+                <div class="writer">
+                    작성자 {{ post.writer }}
+                </div>
+            </div>
+        </a>
+
+    {% else %}
+
+        <p class="empty">
+            게시글이 없습니다.
+        </p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>글쓰기</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 class="title">Write Post</h1>
+
+    <form method="post">
+
+        <input
+            type="text"
+            name="title"
+            class="input"
+            placeholder="제목 입력"
+        >
+
+        <input
+            type="text"
+            name="writer"
+            class="input"
+            placeholder="작성자 입력"
+        >
+
+        <textarea
+            name="content"
+            class="textarea"
+            placeholder="내용 입력"
+        ></textarea>
+
+        <button type="submit" class="btn">
+            작성하기
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
